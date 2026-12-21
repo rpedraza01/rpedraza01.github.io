@@ -28,26 +28,35 @@ export const services = [
   },
 ] as const;
 
+// Each job gets one colored line on the hero transit map (orange, teal, blue, magenta or yellow).
 export const experience = [
   {
+    id: 'optibus-data', // used in links, e.g. /#job-optibus-data
+    color: 'orange', // also this job's line color on the hero transit map
     role: 'Data Technician (contractor)',
     org: 'Optibus',
     dates: 'Jan 2026 – Present',
     body: 'Customer-facing data role with state DOTs across the US: building and validating static GTFS and GTFS-Flex feeds, onboarding new agencies, presenting to stakeholders and coordinating public/private data projects.',
   },
   {
+    id: 'cretesuite', // used in links, e.g. /#job-cretesuite
+    color: 'teal', // also this job's line color on the hero transit map
     role: 'QA Engineer (contractor)',
     org: 'CreteSuite',
     dates: 'Nov 2024 – Jan 2025',
     body: 'Built an automated test pipeline with GitHub Actions and maintained Jest unit tests in TypeScript.',
   },
   {
+    id: 'optibus-qa', // used in links, e.g. /#job-optibus-qa
+    color: 'blue', // also this job's line color on the hero transit map
     role: 'QA Engineer',
     org: 'Optibus',
     dates: 'Feb 2022 – Sep 2024',
     body: 'GTFS expert and liaison between engineering and Customer Success. Cypress E2E automation, bug triage, release testing and documentation.',
   },
   {
+    id: 'trillium', // used in links, e.g. /#job-trillium
+    color: 'magenta', // also this job's line color on the hero transit map
     role: 'Data Technician',
     org: 'Trillium Solutions (acquired by Optibus)',
     dates: 'Feb 2020 – Feb 2022',
@@ -55,8 +64,12 @@ export const experience = [
   },
 ];
 
-export const earlier =
-  'Teaching Assistant and demo day organizer at PDX Code Guild (2019), plus roles in fraud review (Nike/Easykicks), product marketing (Jama Software), digital marketing (SingleMind) and student government advocacy (ASPSU) from 2013 to 2019.';
+export const earlier = {
+  id: 'earlier',
+  color: 'yellow',
+  dates: '2013 – 2019',
+  body: 'Teaching Assistant and demo day organizer at PDX Code Guild (2019), plus roles in fraud review (Nike/Easykicks), product marketing (Jama Software), digital marketing (SingleMind) and student government advocacy (ASPSU) from 2013 to 2019.',
+};
 
 export const skills = [
   { group: 'Languages & frameworks', items: ['Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Node.js', 'React', 'Django', 'GraphQL', 'C'] },

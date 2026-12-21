@@ -10,7 +10,7 @@ const { project, color } = Astro.props;
 const p = project.data;
 ---
 
-<article class={`project card c-${color}${p.kind === 'personal' ? ' feature' : ''}`} data-reveal>
+<article id={`project-${project.id}`} class={`project card c-${color}${p.kind === 'personal' ? ' feature' : ''}`} data-reveal>
   {p.image && <Image src={p.image} alt={p.imageAlt ?? ''} class="shot" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 50vw" />}
   <p class="kicker">{p.kind === 'personal' ? 'Personal project' : p.org}</p>
   <h3>{p.title}</h3>
@@ -33,6 +33,10 @@ const p = project.data;
     gap: 0.25rem;
     border-top: 6px solid var(--c);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  /* Arriving from the hero map */
+  .project:target {
+    box-shadow: 0 0 0 4px var(--c);
   }
   .project:hover {
     transform: translateY(-4px) rotate(-0.4deg);

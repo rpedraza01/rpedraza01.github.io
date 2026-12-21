@@ -153,8 +153,8 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     <SectionHead stop="05" label="Experience" title="The route so far." color="yellow" />
     <ol class="timeline">
       {
-        experience.map((job, i) => (
-          <li class={`c-${colors[i % colors.length]}`} data-reveal>
+        experience.map((job) => (
+          <li id={`job-${job.id}`} class={`c-${job.color}`} data-reveal>
             <p class="dates">{job.dates}</p>
             <h3>
               {job.role} <span class="at">at {job.org}</span>
@@ -163,10 +163,10 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
           </li>
         ))
       }
-      <li class="c-magenta earlier" data-reveal>
-        <p class="dates">2013 – 2019</p>
+      <li id={`job-${earlier.id}`} class={`c-${earlier.color} earlier`} data-reveal>
+        <p class="dates">{earlier.dates}</p>
         <h3>Earlier stops</h3>
-        <p>{earlier}</p>
+        <p>{earlier.body}</p>
       </li>
     </ol>
     <p data-reveal>
@@ -504,7 +504,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     bottom: 0.5rem;
     width: 6px;
     border-radius: 3px;
-    background: linear-gradient(var(--orange), var(--teal), var(--blue), var(--magenta));
+    background: linear-gradient(var(--orange), var(--teal), var(--blue), var(--magenta), var(--yellow));
   }
   .timeline li {
     position: relative;
@@ -521,6 +521,15 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     border-radius: 50%;
     background: var(--bg);
     border: 5px solid var(--ink);
+  }
+  /* Arriving from the hero map: light up the job's stop in its line color */
+  .timeline li:target::before {
+    border-color: var(--c);
+    background: var(--c);
+  }
+  .timeline li:target h3 {
+    text-decoration: underline 0.18em var(--c);
+    text-underline-offset: 0.2em;
   }
   .timeline li:first-child::before {
     border-color: var(--c);
