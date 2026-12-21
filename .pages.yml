@@ -26,8 +26,39 @@ content:
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
       - { name: body, label: Post, type: rich-text }
 
+  - name: albums
+    label: Photo albums
+    type: collection
+    path: src/content/albums
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Album title, type: string, required: true }
+      - { name: description, label: Short description, type: text }
+      - { name: date, label: Date, type: date }
+      - { name: cover, label: Cover photo (shown first), type: image, required: true }
+      - { name: coverAlt, label: Cover photo description (for screen readers), type: string, required: true }
+      - name: photos
+        label: More photos
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: alt, label: Description (for screen readers), type: string, required: true }
+          - { name: caption, label: Caption (optional), type: string }
+      - { name: camera, label: Camera, type: string }
+      - { name: film, label: Film stock, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
+      - { name: body, label: Notes about this album (optional), type: rich-text }
+
   - name: photos
-    label: Photos
+    label: Single photos
     type: collection
     path: src/content/photos
     filename: "{primary}.md"

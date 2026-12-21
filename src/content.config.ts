@@ -50,4 +50,29 @@ const photos = defineCollection({
     }),
 });
 
-export const collections = { blog, projects, photos };
+const albums = defineCollection({
+  loader: glob({ base: './src/content/albums', pattern: '**/*.{md,mdx}' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string().optional(),
+      date: z.coerce.date().optional(),
+      cover: image(),
+      coverAlt: z.string(),
+      camera: z.string().optional(),
+      film: z.string().optional(),
+      location: z.string().optional(),
+      photos: z
+        .array(
+          z.object({
+            image: image(),
+            alt: z.string(),
+            caption: z.string().optional(),
+          }),
+        )
+        .default([]),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { blog, projects, photos, albums };
