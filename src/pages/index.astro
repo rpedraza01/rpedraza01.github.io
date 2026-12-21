@@ -139,8 +139,18 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
         testimonials.map((t, i) => (
           <figure class={`card quote c-${colors[(i + 3) % colors.length]}`} data-reveal>
             <blockquote>{t.quote}</blockquote>
+            {t.full && (
+              <details class="full">
+                <summary>
+                  Read full recommendation<span class="sr-only"> from {t.name}</span>
+                </summary>
+                <p>{t.full}</p>
+              </details>
+            )}
             <figcaption>
-              <strong>{t.name}</strong>, {t.role}
+              <strong>{t.name}</strong>
+              <span>{t.role}</span>
+              <span class="relation">{t.relation}</span>
             </figcaption>
           </figure>
         ))
@@ -482,8 +492,38 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     margin: 0 0 1rem;
     font-size: 1.1rem;
   }
-  figcaption {
+  .quote {
+    display: flex;
+    flex-direction: column;
+  }
+  .full {
+    margin: 0 0 1.25rem;
+  }
+  .full summary {
+    cursor: pointer;
+    width: fit-content;
+    font-weight: 650;
+    font-size: 0.95rem;
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .full summary:hover {
+    text-decoration-thickness: 2px;
+  }
+  .full p {
+    margin: 0.75rem 0 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--c);
     color: var(--ink-soft);
+  }
+  figcaption {
+    display: grid;
+    margin-top: auto;
+    color: var(--ink-soft);
+  }
+  .relation {
+    font-size: 0.9rem;
   }
   figcaption strong {
     color: var(--ink);
