@@ -22,7 +22,7 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      kind: z.enum(['personal', 'work']),
+      kind: z.enum(['personal', 'work', 'school']),
       org: z.string().optional(),
       summary: z.string(),
       highlight: z.string().optional(),

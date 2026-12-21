@@ -87,8 +87,8 @@ content:
         label: Type
         type: select
         options:
-          values: [personal, work]
-      - { name: org, label: Company (for work projects), type: string }
+          values: [personal, work, school]
+      - { name: org, label: Company or school (for work and school projects), type: string }
       - { name: summary, label: Summary, type: text, required: true }
       - { name: highlight, label: Result or highlight, type: string }
       - { name: tags, label: Tags, type: string, list: true }

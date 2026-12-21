@@ -26,8 +26,15 @@ const positions: Record<StopPosition, { cx: number; cy: number; r: number; d: nu
 };
 
 const jobs = [
-  ...experience.map((j) => ({ id: j.id, color: j.color, title: `${j.role} at ${j.org}`, dates: j.dates })),
-  { id: earlier.id, color: earlier.color, title: 'Earlier stops', dates: earlier.dates },
+  ...experience.map((j) => ({
+    id: j.id,
+    color: j.color,
+    title: `${j.role} at ${j.org}`,
+    // Shorter name for the sign under the map, e.g. drops "(acquired by Optibus)"
+    short: `${j.role} at ${j.org.replace(/\s*\(.*\)$/, '')}`,
+    dates: j.dates,
+  })),
+  { id: earlier.id, color: earlier.color, title: 'Earlier stops', short: 'Earlier stops', dates: earlier.dates },
 ];
 const lines = lineOrder
   .map((color, i) => {
@@ -65,7 +72,7 @@ const intro = { kicker: 'Lines are jobs · stops are projects', title: 'Hover or
             style={`--c: var(--${l.color})`}
             aria-label={`${l.title}, ${l.dates}`}
             data-kicker={`${l.color[0].toUpperCase()}${l.color.slice(1)} line · ${l.dates}`}
-            data-title={l.title}
+            data-title={l.short}
           >
             <path class="hit" d={l.d} />
             <path class="halo" d={l.d} />
@@ -173,10 +180,19 @@ const intro = { kicker: 'Lines are jobs · stops are projects', title: 'Hover or
     animation-delay: var(--d);
     transition: stroke-width 0.2s ease;
   }
+  /* Only the wide, invisible .hit shapes take the pointer, so a line growing on hover can't change what's hovered */
   .line .hit {
-    stroke: transparent;
+    stroke: #000;
+    stroke-opacity: 0;
     stroke-width: 30;
     fill: none;
+    pointer-events: stroke;
+  }
+  .line .ln,
+  .line .halo,
+  .stop .dot,
+  .stop .halo {
+    pointer-events: none;
   }
   .line,
   .stop {
@@ -203,7 +219,9 @@ const intro = { kicker: 'Lines are jobs · stops are projects', title: 'Hover or
   /* Stops */
   .stop .hit {
     stroke: none;
-    fill: transparent;
+    fill: #000;
+    fill-opacity: 0;
+    pointer-events: fill;
   }
   .dot {
     fill: var(--bg);
@@ -238,7 +256,9 @@ const intro = { kicker: 'Lines are jobs · stops are projects', title: 'Hover or
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    min-height: 3.6rem;
+    /* Fixed height so the hero layout never shifts when the sign's text changes length.
+       (A taller sign re-centered the map under the pointer and made line hovers judder.) */
+    height: 5.25rem;
     margin: 0;
     padding: 0.6rem 0.9rem;
     border: 2px solid var(--ink);
@@ -276,6 +296,11 @@ const intro = { kicker: 'Lines are jobs · stops are projects', title: 'Hover or
   }
   .sign-title {
     font-weight: 650;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
 
   /* Map key: a plain list of every link, for touch screens and anyone who prefers text */
