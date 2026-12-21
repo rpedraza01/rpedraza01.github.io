@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+
+<Base title="Blog" description="Notes on transit data, testing, building with AI, and film photography.">
+  <section class="wrap section">
+    <p class="kicker">Blog</p>
+    <h1>Notes from the route.</h1>
+    <p class="lead">Transit data, testing, building with AI, and the occasional roll of film.</p>
+    {
+      posts.length === 0 ? (
+        <p class="muted">First post coming soon.</p>
+      ) : (
+        <ul class="list">
+          {posts.map((p) => (
+            <li>
+              <a href={`/blog/${p.id}/`}>
+                <time datetime={p.data.pubDate.toISOString()}>{fmt.format(p.data.pubDate)}</time>
+                <h2>{p.data.title}</h2>
+                <p class="muted">{p.data.description}</p>
+                {p.data.tags.length > 0 && (
+                  <ul class="tags">
+                    {p.data.tags.map((t) => (
+                      <li class="tag">{t}</li>
+                    ))}
+                  </ul>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .kicker {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--magenta);
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 3rem 0 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .list a {
+    display: block;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .list a:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--magenta);
+  }
+  time {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  h2 {
+    font-size: 1.6rem;
+    margin: 0.3rem 0 0.4rem;
+  }
+  .list p {
+    margin-bottom: 0.75rem;
+  }
+</style>

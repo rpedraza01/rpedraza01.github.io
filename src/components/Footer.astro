@@ -1,0 +1,57 @@
+---
+import { SITE } from '../site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="lines" aria-hidden="true">
+    <span class="c-orange"></span><span class="c-teal"></span><span class="c-blue"></span><span class="c-magenta"></span><span class="c-yellow"></span>
+  </div>
+  <div class="wrap row">
+    <p>© {year} {SITE.name} · Made in Portland, mostly on transit.</p>
+    <ul>
+      <li><a href={SITE.links.github} rel="me">GitHub</a></li>
+      <li><a href={SITE.links.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={SITE.links.flickr} rel="me">Flickr</a></li>
+      <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 4rem;
+    padding-bottom: 2rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .lines {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 2rem;
+  }
+  .lines span {
+    height: 5px;
+    background: var(--c);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+  }
+  p {
+    margin: 0;
+  }
+  ul {
+    display: flex;
+    gap: 1.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    color: var(--ink-soft);
+  }
+</style>

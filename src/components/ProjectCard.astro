@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  color: string;
+}
+const { project, color } = Astro.props;
+const p = project.data;
+---
+
+<article class={`project card c-${color}${p.kind === 'personal' ? ' feature' : ''}`} data-reveal>
+  {p.image && <Image src={p.image} alt={p.imageAlt ?? ''} class="shot" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 50vw" />}
+  <p class="kicker">{p.kind === 'personal' ? 'Personal project' : p.org}</p>
+  <h3>{p.title}</h3>
+  <p>{p.summary}</p>
+  {p.highlight && <p class="highlight">{p.highlight}</p>}
+  <ul class="tags">{p.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+  {(p.liveUrl || p.repoUrl) && (
+    <p class="links">
+      {p.liveUrl && <a href={p.liveUrl}>Visit site<span class="sr-only"> for {p.title}</span><span aria-hidden="true"> ↗</span></a>}
+      {p.repoUrl && <a href={p.repoUrl}>Code<span class="sr-only"> for {p.title}</span> on GitHub<span aria-hidden="true"> ↗</span></a>}
+    </p>
+  )}
+</article>
+
+<style>
+  .project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    border-top: 6px solid var(--c);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .project:hover {
+    transform: translateY(-4px) rotate(-0.4deg);
+    box-shadow: 6px 6px 0 var(--c);
+  }
+  @media (min-width: 980px) {
+    .feature {
+      grid-column: span 2;
+    }
+    .feature h3 {
+      font-size: 1.8rem;
+    }
+    .feature p {
+      max-width: 52ch;
+    }
+  }
+  .shot {
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--line);
+  }
+  .kicker {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .kicker::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  h3 {
+    margin: 0.2rem 0 0.4rem;
+  }
+  p {
+    margin: 0 0 0.6rem;
+  }
+  .highlight {
+    font-weight: 600;
+  }
+  .tags {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+  .links {
+    display: flex;
+    gap: 1.2rem;
+    margin: 0.9rem 0 0;
+    font-weight: 600;
+  }
+</style>
