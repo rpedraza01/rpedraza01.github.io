@@ -15,6 +15,8 @@ const paths: Record<string, string> = {
   yellow: 'M420 30 V190 Q420 215 400 230 L330 280 Q310 295 280 295 H200',
 };
 const lineOrder = ['orange', 'teal', 'blue', 'magenta', 'yellow'];
+// What each line is called on the sign under the map (rider-friendly names, not the CSS color names).
+const lineNames: Record<string, string> = { orange: 'Orange', teal: 'Green', blue: 'Blue', magenta: 'Red', yellow: 'Yellow' };
 const positions: Record<StopPosition, { cx: number; cy: number; r: number; d: number }> = {
   'orange-north': { cx: 255, cy: 115, r: 11, d: 0.9 },
   hub: { cx: 295, cy: 245, r: 14, d: 1 },
@@ -72,7 +74,7 @@ const intro = { kicker: 'Lines are jobs · stops are projects', title: 'Hover or
             class="line"
             style={`--c: var(--${l.color})`}
             aria-label={`${l.title}, ${l.dates}`}
-            data-kicker={`${l.color[0].toUpperCase()}${l.color.slice(1)} line · ${l.dates}`}
+            data-kicker={`${lineNames[l.color]} line · ${l.dates}`}
             data-title={l.short}
           >
             <path class="hit" d={l.d} />
