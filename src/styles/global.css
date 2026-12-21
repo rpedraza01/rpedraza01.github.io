@@ -17,8 +17,11 @@
   --ink: #1b1f2a;
   --ink-soft: #4b5263;
   --line: #e6dfd3;
+  --field-line: #857f73; /* form field borders: 3:1 or better on --bg and --bg-raised */
   --accent: var(--orange);
   --accent-ink: #b84a0c;
+  --teal-ink: #0a7364; /* text-safe versions of the line colors */
+  --magenta-ink: #b8255a;
   --shadow: 0 1px 2px rgb(27 31 42 / 0.06), 0 8px 24px -12px rgb(27 31 42 / 0.18);
 
   --radius: 18px;
@@ -32,7 +35,10 @@
   --ink: #f1ede6;
   --ink-soft: #a9afbf;
   --line: #2b2f3c;
+  --field-line: #767d90;
   --accent-ink: #ff9a5c;
+  --teal-ink: #2cc4ad;
+  --magenta-ink: #f27aa2;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -12px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
@@ -44,6 +50,8 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
@@ -55,6 +63,7 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.65;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
@@ -67,6 +76,7 @@ h4 {
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin: 0 0 0.5em;
+  text-wrap: balance;
 }
 
 h1 {
@@ -130,9 +140,12 @@ img {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  min-height: 2.75rem;
   padding: 0.8rem 1.35rem;
   border-radius: 999px;
+  font-family: inherit;
   font-weight: 650;
   font-size: 1rem;
   text-decoration: none;
@@ -143,8 +156,6 @@ img {
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 .btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--ink);
   color: var(--ink);
 }
 .btn-primary {
@@ -153,7 +164,22 @@ img {
 }
 .btn-primary:hover {
   color: var(--bg);
-  box-shadow: 4px 4px 0 var(--accent);
+}
+/* Lift effects only where there's a real pointer; on touch, :hover sticks after a tap */
+@media (hover: hover) {
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .btn-primary:hover {
+    box-shadow: 4px 4px 0 var(--accent);
+  }
+}
+
+/* Standalone text links: a comfortable 44px tap height without looking bigger */
+.tap {
+  display: inline-block;
+  padding-block: 0.65rem;
 }
 
 /* Cards */
@@ -272,7 +298,31 @@ img {
   padding: 0;
   background: none;
 }
+/* Wide tables scroll on their own instead of stretching the page */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
 .prose img {
   border-radius: 12px;
   margin-block: 1.5em;
+}
+
+/* Phones: tighter rhythm, slightly smaller text */
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .section {
+    padding-block: 2.75rem;
+  }
+  .lead {
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+  .card {
+    padding: 1.25rem;
+  }
 }

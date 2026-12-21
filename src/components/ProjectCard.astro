@@ -19,8 +19,8 @@ const p = project.data;
   <ul class="tags">{p.tags.map((t) => <li class="tag">{t}</li>)}</ul>
   {(p.liveUrl || p.repoUrl) && (
     <p class="links">
-      {p.liveUrl && <a href={p.liveUrl}>{p.kind === 'school' ? 'Read it' : 'Visit site'}<span class="sr-only"> for {p.title}</span><span aria-hidden="true"> ↗</span></a>}
-      {p.repoUrl && <a href={p.repoUrl}>Code<span class="sr-only"> for {p.title}</span> on GitHub<span aria-hidden="true"> ↗</span></a>}
+      {p.liveUrl && <a class="tap" href={p.liveUrl}>{p.kind === 'school' ? 'Read it' : 'Visit site'}<span class="sr-only"> for {p.title}</span><span aria-hidden="true"> ↗</span></a>}
+      {p.repoUrl && <a class="tap" href={p.repoUrl}>Code<span class="sr-only"> for {p.title}</span> on GitHub<span aria-hidden="true"> ↗</span></a>}
     </p>
   )}
 </article>
@@ -38,9 +38,11 @@ const p = project.data;
   .project:target {
     box-shadow: 0 0 0 4px var(--c);
   }
-  .project:hover {
-    transform: translateY(-4px) rotate(-0.4deg);
-    box-shadow: 6px 6px 0 var(--c);
+  @media (hover: hover) {
+    .project:hover {
+      transform: translateY(-4px) rotate(-0.4deg);
+      box-shadow: 6px 6px 0 var(--c);
+    }
   }
   @media (min-width: 980px) {
     .feature {
@@ -91,8 +93,9 @@ const p = project.data;
   }
   .links {
     display: flex;
-    gap: 1.2rem;
-    margin: 0.9rem 0 0;
+    flex-wrap: wrap;
+    gap: 0 1.2rem;
+    margin: 0.4rem 0 -0.5rem;
     font-weight: 600;
   }
 </style>

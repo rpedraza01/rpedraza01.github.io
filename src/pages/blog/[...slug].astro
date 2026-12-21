@@ -15,7 +15,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', ye
 
 <Base title={post.data.title} description={post.data.description} type="article" image={post.data.cover?.src}>
   <article class="wrap section">
-    <a class="back" href="/blog/">← All posts</a>
+    <a class="back tap" href="/blog/">← All posts</a>
     <header>
       <time datetime={post.data.pubDate.toISOString()}>{fmt.format(post.data.pubDate)}</time>
       <h1>{post.data.title}</h1>
@@ -33,8 +33,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', ye
 
 <style>
   .back {
-    display: inline-block;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
     font-weight: 600;
   }
   header {
@@ -52,6 +51,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', ye
   .cover {
     border-radius: var(--radius);
     margin-bottom: 2.5rem;
+    width: 100%;
     max-width: 900px;
   }
   .end {

@@ -85,7 +85,7 @@ const year = (d?: Date) => (d ? d.getFullYear() : '');
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--teal);
+    color: var(--teal-ink);
     margin-bottom: 0.5rem;
   }
   h1 {
@@ -107,7 +107,7 @@ const year = (d?: Date) => (d ? d.getFullYear() : '');
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 2rem 1.5rem;
   }
   .album {

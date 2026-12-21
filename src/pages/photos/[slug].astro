@@ -26,7 +26,7 @@ const cover = await getImage({ src: a.cover, width: 1200 });
 
 <Base title={a.title} description={a.description ?? `${a.title}: a photo album by Rodrigo Pedraza.`} image={cover.src}>
   <section class="wrap section">
-    <a class="back" href="/photos/">← All photos</a>
+    <a class="back tap" href="/photos/">← All photos</a>
     <header>
       <p class="kicker">Album · {items.length} photos</p>
       <h1>{a.title}</h1>
@@ -100,18 +100,25 @@ const cover = await getImage({ src: a.cover, width: 1200 });
   });
 
   // Swipe on touch screens
-  let startX = 0;
-  dialog.addEventListener('touchstart', (e) => (startX = e.touches[0].clientX), { passive: true });
+  let start: Touch | null = null;
+  dialog.addEventListener(
+    'touchstart',
+    // Two fingers means pinch-to-zoom, not a swipe
+    (e) => (start = e.touches.length === 1 ? e.touches[0] : null),
+    { passive: true },
+  );
   dialog.addEventListener('touchend', (e) => {
-    const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    if (!start || (window.visualViewport?.scale ?? 1) > 1.05) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
   });
 </script>
 
 <style>
   .back {
-    display: inline-block;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
     font-weight: 600;
   }
   .kicker {
@@ -163,6 +170,9 @@ const cover = await getImage({ src: a.cover, width: 1200 });
   }
 
   /* Full-screen viewer */
+  :global(html:has(.viewer[open])) {
+    overflow: hidden;
+  }
   .viewer {
     width: 100vw;
     height: 100dvh;
@@ -198,6 +208,7 @@ const cover = await getImage({ src: a.cover, width: 1200 });
   }
   .count {
     color: #aaa;
+    white-space: nowrap;
     margin-left: 0.5rem;
   }
   .viewer button {
@@ -232,7 +243,21 @@ const cover = await getImage({ src: a.cover, width: 1200 });
   }
   @media (max-width: 600px) {
     .viewer figure {
-      padding: 4rem 0.75rem 1rem;
+      padding: 4.5rem 0.75rem 1rem;
+    }
+    .viewer img {
+      max-height: calc(100dvh - 11rem);
+    }
+    /* Caption sits between the two arrow buttons */
+    .viewer figcaption {
+      display: grid;
+      align-content: center;
+      min-height: 3rem;
+      padding-inline: 3.5rem;
+      line-height: 1.35;
+    }
+    .count {
+      margin: 0;
     }
     .nav {
       top: auto;

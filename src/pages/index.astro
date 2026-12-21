@@ -134,7 +134,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
   <!-- Testimonials -->
   <section class="section wrap">
     <SectionHead stop="04" label="Kind words" title="What people say." color="magenta" />
-    <div class="quotes">
+    <div class="quotes" role="group" aria-label="Recommendations" data-scroller>
       {
         testimonials.map((t, i) => (
           <figure class={`card quote c-${colors[(i + 3) % colors.length]}`} data-reveal>
@@ -259,7 +259,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
           ))}
         </ul>
         <p>
-          <a href="/blog/">All posts<span aria-hidden="true"> →</span></a>
+          <a class="tap" href="/blog/">All posts<span aria-hidden="true"> →</span></a>
         </p>
       </section>
     )
@@ -284,9 +284,9 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
           ))}
         </ul>
         <p class="photo-links">
-          <a href="/photos/">All photos<span aria-hidden="true"> →</span></a>
+          <a class="tap" href="/photos/">All photos<span aria-hidden="true"> →</span></a>
           {SITE.links.instagram && (
-            <a href={SITE.links.instagram}>Follow on Instagram<span aria-hidden="true"> ↗</span></a>
+            <a class="tap" href={SITE.links.instagram}>Follow on Instagram<span aria-hidden="true"> ↗</span></a>
           )}
         </p>
       </section>
@@ -302,11 +302,11 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
         contract projects. Send me a note and I'll get back to you.
       </p>
       <ul class="socials" data-reveal>
-        <li><a href={SITE.links.linkedin}>LinkedIn<span aria-hidden="true"> ↗</span></a></li>
-        <li><a href={SITE.links.github}>GitHub<span aria-hidden="true"> ↗</span></a></li>
-        <li><a href={SITE.links.flickr}>Flickr<span aria-hidden="true"> ↗</span></a></li>
+        <li><a class="tap" href={SITE.links.linkedin}>LinkedIn<span aria-hidden="true"> ↗</span></a></li>
+        <li><a class="tap" href={SITE.links.github}>GitHub<span aria-hidden="true"> ↗</span></a></li>
+        <li><a class="tap" href={SITE.links.flickr}>Flickr<span aria-hidden="true"> ↗</span></a></li>
         {SITE.links.instagram && (
-          <li><a href={SITE.links.instagram}>Instagram<span aria-hidden="true"> ↗</span></a></li>
+          <li><a class="tap" href={SITE.links.instagram}>Instagram<span aria-hidden="true"> ↗</span></a></li>
         )}
       </ul>
     </div>
@@ -315,6 +315,16 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     </div>
   </section>
 </Base>
+
+<script>
+  // On phones "Kind words" scrolls sideways; let keyboards reach it only while it does.
+  document.querySelectorAll<HTMLElement>('[data-scroller]').forEach((el) => {
+    new ResizeObserver(() => {
+      if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
+      else el.removeAttribute('tabindex');
+    }).observe(el);
+  });
+</script>
 
 <style>
   /* Hero */
@@ -463,14 +473,14 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
   /* Projects */
   .projects {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 1.25rem;
   }
 
   /* Quotes */
   .quotes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 1.25rem;
   }
   .quote {
@@ -497,11 +507,12 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     flex-direction: column;
   }
   .full {
-    margin: 0 0 1.25rem;
+    margin: -0.6rem 0 0.65rem;
   }
   .full summary {
     cursor: pointer;
     width: fit-content;
+    padding-block: 0.6rem;
     font-weight: 650;
     font-size: 0.95rem;
     color: var(--accent-ink);
@@ -705,7 +716,11 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     object-fit: cover;
     border-radius: 4px;
   }
-  .frame:hover,
+  @media (hover: hover) {
+    .frame:hover {
+      transform: rotate(-1deg) translateY(-3px);
+    }
+  }
   .frame:focus-visible {
     transform: rotate(-1deg) translateY(-3px);
   }
@@ -721,7 +736,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
   .photo-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: 0 1.5rem;
   }
   @media (prefers-reduced-motion: reduce) {
     .frame {
@@ -742,29 +757,153 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
   }
   .socials {
     display: flex;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
     list-style: none;
+    margin: 0;
     padding: 0;
     font-weight: 600;
   }
 
+  /* Tablets */
   @media (max-width: 900px) {
-    .hero,
+    .hero {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5.2vw, 2.9rem);
+    }
     .about-grid,
     .two-col,
     .contact {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
     }
-    .hero-art {
-      max-width: 320px;
+    .facts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .two-col {
+      gap: 4rem;
     }
   }
-  @media (max-width: 560px) {
+  /* Large phones and small tablets: one column */
+  @media (max-width: 740px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 2rem 1.5rem;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 12vw, 3.5rem);
+      margin-bottom: 1.1rem;
+    }
+    .hello {
+      margin-bottom: 0.5rem;
+    }
+    .hero-art {
+      width: 100%;
+      max-width: 30rem;
+      margin-inline: auto;
+    }
+  }
+  /* Phones */
+  @media (max-width: 640px) {
+    .cta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .cta .btn {
+      padding-inline: 0.5rem;
+    }
+    .cta .btn:last-child {
+      grid-column: 1 / -1;
+    }
+    .status-pill {
+      margin: 1.1rem 0 0;
+    }
+
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .facts li {
+      padding: 1rem;
+      line-height: 1.35;
+    }
+    .facts strong {
+      font-size: 1.9rem;
+    }
+
+    /* Services: one compact list, bullets beside the titles */
+    .services {
+      gap: 0.75rem;
+    }
+    .services .card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.35rem 0.75rem;
+      align-items: center;
+      padding: 1rem 1.1rem;
+    }
+    .services h3,
+    .bullet {
+      margin: 0;
+    }
+    .services p {
+      grid-column: 2;
+    }
+
+    .projects,
+    .community {
+      gap: 1rem;
+    }
+
+    /* Kind words: swipe sideways, with the next card peeking in */
+    .quotes {
+      display: flex;
+      gap: 0.75rem;
+      margin-inline: -1.25rem;
+      padding: 0.25rem 1.25rem 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      overscroll-behavior-x: contain;
+    }
+    .quotes:focus-visible {
+      outline-offset: -3px;
+    }
+    .quote {
+      flex: 0 0 min(86%, 22rem);
+      scroll-snap-align: start;
+      padding-top: 3.5rem;
+    }
+    .quote::before {
+      top: 0.9rem;
+      left: 1.1rem;
+      font-size: 4.5rem;
+    }
+    blockquote {
+      font-size: 1.05rem;
+    }
+
+    .timeline li {
+      padding: 0 0 1.75rem 2.75rem;
+    }
+    .two-col {
+      gap: 3.5rem;
+    }
     .posts a {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 1rem 0;
     }
     .posts time {
       grid-row: auto;
+    }
+    .photo-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
     }
   }
 </style>

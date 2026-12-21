@@ -44,4 +44,13 @@ const { stop, label, title, color = 'orange' } = Astro.props;
   h2 {
     max-width: 22ch;
   }
+  @media (max-width: 640px) {
+    .head {
+      margin-bottom: 1.5rem;
+    }
+    .sign {
+      margin: 0 0 0.75rem 6px; /* room for the badge's outer ring */
+      gap: 0.9rem;
+    }
+  }
 </style>

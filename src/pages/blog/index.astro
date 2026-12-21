@@ -45,7 +45,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--magenta);
+    color: var(--magenta-ink);
     margin-bottom: 0.5rem;
   }
   h1 {
@@ -68,9 +68,22 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     text-decoration: none;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .list a:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 6px 6px 0 var(--magenta);
+  @media (hover: hover) {
+    .list a:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0 var(--magenta);
+    }
+  }
+  @media (max-width: 640px) {
+    .list {
+      margin-top: 2rem;
+    }
+    .list a {
+      padding: 1.25rem;
+    }
+    h2 {
+      font-size: 1.4rem;
+    }
   }
   time {
     color: var(--ink-soft);

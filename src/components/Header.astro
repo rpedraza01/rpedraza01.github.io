@@ -10,13 +10,14 @@ const links = [
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Rodrigo Pedraza, home">
+    <a class="brand" href="/" aria-label="rodrigopedraza, home">
       <span class="dot" aria-hidden="true"></span>
       <span>rodrigo<span class="brand-soft">pedraza</span></span>
     </a>
-    <nav aria-label="Main">
+    <nav id="site-nav" aria-label="Main">
       <ul>
         {links.map((l) => <li><a href={l.href} aria-current={Astro.url.pathname.startsWith(l.href) && l.href.length > 2 ? 'page' : undefined}>{l.label}</a></li>)}
+        <li class="nav-hire"><a class="btn btn-primary" href="/#contact">Hire me</a></li>
       </ul>
     </nav>
     <div class="actions">
@@ -25,6 +26,10 @@ const links = [
         <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
       </button>
       <a class="btn btn-primary hire" href="/#contact">Hire me</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -40,6 +45,30 @@ const links = [
     localStorage.setItem('theme', next);
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#12141b' : '#fbf7f0');
     sync();
+  });
+
+  // Small-screen menu
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const menu = header.querySelector<HTMLButtonElement>('.menu')!;
+  const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open: boolean) => {
+    menu.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('is-open', open);
+  };
+  menu.addEventListener('click', () => setOpen(!isOpen()));
+  header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  // Close when tapping or tabbing away
+  document.addEventListener('pointerdown', (e) => {
+    if (isOpen() && !header.contains(e.target as Node)) setOpen(false);
+  });
+  header.addEventListener('focusout', (e) => {
+    if (isOpen() && e.relatedTarget && !header.contains(e.relatedTarget as Node)) setOpen(false);
   });
 </script>
 
@@ -119,7 +148,8 @@ const links = [
     align-items: center;
     gap: 0.6rem;
   }
-  .theme {
+  .theme,
+  .menu {
     display: grid;
     place-items: center;
     width: 2.75rem;
@@ -131,8 +161,27 @@ const links = [
     cursor: pointer;
     transition: transform 0.3s ease;
   }
-  .theme:hover {
-    transform: rotate(20deg);
+  @media (hover: hover) {
+    .theme:hover {
+      transform: rotate(20deg);
+    }
+  }
+  .menu,
+  .nav-hire {
+    display: none;
+  }
+  .menu path {
+    transform-origin: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .is-open .b1 {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .is-open .b2 {
+    opacity: 0;
+  }
+  .is-open .b3 {
+    transform: translateY(-5px) rotate(-45deg);
   }
   .moon {
     display: none;
@@ -146,25 +195,113 @@ const links = [
   .hire {
     padding: 0.55rem 1.1rem;
     font-size: 0.95rem;
+    white-space: nowrap;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 860px) {
     .bar {
-      flex-wrap: wrap;
-      height: auto;
-      padding-block: 0.7rem;
-      gap: 0.5rem 1rem;
+      gap: 0.75rem;
+      height: 4rem;
     }
-    nav {
-      order: 3;
-      width: 100%;
-      margin-left: 0;
-      overflow-x: auto;
-    }
-    nav ul {
-      gap: 0;
+    .brand {
+      min-height: 2.75rem;
     }
     .actions {
       margin-left: auto;
+    }
+    /* Without JavaScript the links simply wrap under the logo */
+    :global(html:not(.js)) .bar {
+      flex-wrap: wrap;
+      height: auto;
+      padding-block: 0.6rem;
+    }
+    :global(html:not(.js)) nav {
+      order: 3;
+      width: 100%;
+      margin: 0;
+    }
+    :global(html:not(.js)) nav ul {
+      flex-wrap: wrap;
+    }
+
+    /* With JavaScript they become a menu drawn like a line with stops */
+    :global(.js) .hire {
+      display: none;
+    }
+    :global(.js) .menu {
+      display: grid;
+    }
+    :global(.js) nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto;
+      margin: 0;
+      max-height: calc(100dvh - 4rem);
+      overflow-y: auto;
+      background: var(--bg);
+      border-block: 1px solid var(--line);
+      box-shadow: 0 24px 32px -20px rgb(0 0 0 / 0.35);
+    }
+    :global(.js) .is-open nav {
+      display: block;
+    }
+    :global(.js) nav ul {
+      display: block;
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+      padding-block: 0.75rem 1.25rem;
+    }
+    :global(.js) nav li:not(.nav-hire) a {
+      position: relative;
+      padding: 0.8rem 0.5rem 0.8rem 2.5rem;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    /* The line */
+    :global(.js) nav li:not(.nav-hire) a::before {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--orange);
+    }
+    :global(.js) nav li:first-child a::before {
+      top: 50%;
+    }
+    :global(.js) nav li:nth-last-child(2) a::before {
+      bottom: 50%;
+    }
+    /* The stops */
+    :global(.js) nav li:not(.nav-hire) a::after {
+      content: '';
+      position: absolute;
+      left: calc(0.75rem + 2.5px);
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 4px solid var(--ink);
+      background: var(--bg);
+      translate: -50% -50%;
+    }
+    :global(.js) nav a[aria-current='page']::after {
+      background: var(--ink);
+    }
+    :global(.js) .nav-hire {
+      display: block;
+      margin-top: 0.75rem;
+    }
+    .nav-hire a {
+      display: flex;
+      color: var(--bg);
+      font-size: 1.05rem;
+    }
+    .nav-hire a:hover {
+      background: var(--ink);
     }
   }
 </style>
