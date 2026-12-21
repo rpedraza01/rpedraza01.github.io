@@ -12,7 +12,7 @@ export const SITE = {
   },
   // Contact form: create a free access key at https://web3forms.com using
   // contact@rodrigopedraza.com, then paste it here. Messages go to that inbox.
-  web3formsKey: 'PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE',
-  // Put a phone-free copy of your resume at public/resume.pdf to enable the button.
-  resumeUrl: '/resume.pdf',
+  web3formsKey: 'c85d793a-ff86-416d-be5c-d1adfd298643',
+  // Put a phone-free copy of your resume at public/rodrigo-pedraza-resume.pdf to enable the button.
+  resumeUrl: '/rodrigo-pedraza-resume.pdf',
 };
