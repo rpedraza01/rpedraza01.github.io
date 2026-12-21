@@ -1,0 +1,117 @@
+---
+import { SITE } from '../site';
+---
+
+<form class="form card" action="https://api.web3forms.com/submit" method="POST" data-form>
+  <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+  <input type="hidden" name="subject" value="New message from rodrigopedraza.com" />
+  <input type="hidden" name="from_name" value="rodrigopedraza.com" />
+  <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="row">
+    <label>
+      <span>Name</span>
+      <input name="name" required autocomplete="name" />
+    </label>
+    <label>
+      <span>Email</span>
+      <input name="email" type="email" required autocomplete="email" />
+    </label>
+  </div>
+  <label>
+    <span>What's this about?</span>
+    <select name="topic">
+      <option>A full-time role</option>
+      <option>A freelance or contract project</option>
+      <option>Transit data question</option>
+      <option>Just saying hi (dog pictures welcome)</option>
+    </select>
+  </label>
+  <label>
+    <span>Message</span>
+    <textarea name="message" rows="5" required></textarea>
+  </label>
+  <button class="btn btn-primary" type="submit">Send message <span aria-hidden="true">→</span></button>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message);
+      form.reset();
+      status.textContent = 'Thanks! Your message is on its way. I’ll get back to you soon.';
+    } catch {
+      status.textContent = 'Something went wrong. Please try again, or reach me on LinkedIn.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .form {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 0.7rem 0.85rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 20%, transparent);
+  }
+  button {
+    justify-self: start;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .status {
+    margin: 0;
+    min-height: 1.5em;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 560px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

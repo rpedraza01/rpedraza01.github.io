@@ -1,0 +1,613 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TransitMap from '../components/TransitMap.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { SITE } from '../site';
+import { services, experience, earlier, skills, education, community, honors, testimonials } from '../data/resume';
+
+const colors = ['orange', 'teal', 'blue', 'magenta', 'yellow'];
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="hello"><span aria-hidden="true">👋 </span>Hi, I'm Rodrigo.</p>
+      <h1>
+        <span class="word c-orange">Data nerd.</span><br />
+        <span class="word c-teal">Bug hunter.</span><br />
+        <span class="word c-blue">Transit enthusiast.</span>
+      </h1>
+      <p class="lead">
+        I'm a Portland-based QA engineer turned transit data specialist. For six years I've helped 350+ transit agencies
+        and state DOTs get their routes into apps like Google Maps, built the tests that keep software honest, and
+        translated "why is my bus missing?" into fixes engineers can ship.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#work">See my work</a>
+        <a class="btn" href="#contact">Hire me</a>
+        <a class="btn" href="/blog/">Read the blog</a>
+      </div>
+      <p class="status-pill"><span class="pulse" aria-hidden="true"></span> Open to new roles and freelance projects</p>
+    </div>
+    <div class="hero-art">
+      <TransitMap />
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section wrap">
+    <SectionHead stop="01" label="About" title="From political science to public transit tech." color="orange" />
+    <div class="about-grid">
+      <div class="prose" data-reveal>
+        <p>
+          I started out in political science and public service, found my way into code through PDX Code Guild, and landed
+          somewhere that combines both: public transit technology.
+        </p>
+        <p>
+          Today I'm a Data Technician at Optibus, working directly with state departments of transportation to build and
+          validate GTFS and GTFS-Flex feeds, the data that powers trip planners riders use every day. Before that, I spent
+          nearly three years as a QA Engineer, automating tests, leading a Selenium-to-Cypress migration, and acting as the
+          bridge between engineering and customer success.
+        </p>
+        <p>
+          I'm at my best where technical work meets people: running a demo for an agency, writing documentation that
+          someone actually reads, or building a small tool that saves a team hours every week. Lately that includes using AI
+          tools like Claude Code to build internal tools faster, or my own personal projects.
+        </p>
+        <p>
+          When I'm not wrangling data, you'll find me shooting some photos with one of my many film cameras, bouldering, or
+          playing rec league kickball with my friends.
+        </p>
+      </div>
+      <ul class="facts" data-reveal>
+        <li class="c-orange"><strong>350+</strong><span>transit agencies supported</span></li>
+        <li class="c-teal"><strong>6 yrs</strong><span>in QA and transit data</span></li>
+        <li class="c-blue"><strong>55%</strong><span>of manual tests automated</span></li>
+        <li class="c-magenta"><strong aria-label="Countless">∞</strong><span>rolls of film shot</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section services-band">
+    <div class="wrap">
+      <SectionHead stop="02" label="Work with me" title="What I can help with." color="teal" />
+      <ul class="services">
+        {
+          services.map((s) => (
+            <li class={`card c-${s.color}`} data-reveal>
+              <span class="bullet" aria-hidden="true" />
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="services-cta" data-reveal>
+        <strong>Have a project in mind?</strong>
+        <a class="btn btn-primary" href="#contact">Let's talk</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Selected work -->
+  <section id="work" class="section wrap">
+    <SectionHead stop="03" label="Selected work" title="Things I've built and fixed." color="blue" />
+    <div class="projects">
+      {projects.map((p, i) => <ProjectCard project={p} color={colors[i % colors.length]} />)}
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section wrap">
+    <SectionHead stop="04" label="Kind words" title="What people say." color="magenta" />
+    <div class="quotes">
+      {
+        testimonials.map((t, i) => (
+          <figure class={`card quote c-${colors[(i + 3) % colors.length]}`} data-reveal>
+            <blockquote>{t.quote}</blockquote>
+            <figcaption>
+              <strong>{t.name}</strong>, {t.role}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section wrap">
+    <SectionHead stop="05" label="Experience" title="The route so far." color="yellow" />
+    <ol class="timeline">
+      {
+        experience.map((job, i) => (
+          <li class={`c-${colors[i % colors.length]}`} data-reveal>
+            <p class="dates">{job.dates}</p>
+            <h3>
+              {job.role} <span class="at">at {job.org}</span>
+            </h3>
+            <p>{job.body}</p>
+          </li>
+        ))
+      }
+      <li class="c-magenta earlier" data-reveal>
+        <p class="dates">2013 – 2019</p>
+        <h3>Earlier stops</h3>
+        <p>{earlier}</p>
+      </li>
+    </ol>
+    <p data-reveal>
+      <a class="btn" href={SITE.resumeUrl}>Download full resume (PDF)</a>
+    </p>
+  </section>
+
+  <!-- Skills + education -->
+  <section class="section wrap two-col">
+    <div>
+      <SectionHead stop="06" label="Skills" title="Toolbox." color="orange" />
+      <dl class="skills" data-reveal>
+        {
+          skills.map((g) => (
+            <div>
+              <dt>{g.group}</dt>
+              <dd>
+                <ul class="tags">
+                  {g.items.map((s) => (
+                    <li class="tag">{s}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div>
+      <SectionHead stop="07" label="Education" title="Learning." color="teal" />
+      <ul class="edu" data-reveal>
+        {
+          education.map((e) => (
+            <li>
+              <span class="year">{e.year}</span>
+              <span>
+                <strong>{e.name}</strong>
+                <br />
+                <span class="muted">{e.detail}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section class="section wrap">
+    <SectionHead stop="08" label="Community" title="Showing up locally." color="blue" />
+    <div class="community">
+      {
+        community.map((c) => (
+          <article class="card" data-reveal>
+            <p class="dates">{c.dates}</p>
+            <h3>{c.title}</h3>
+            <p class="muted org">{c.org}</p>
+            <p>{c.body}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="muted honors" data-reveal>Member of the {honors}</p>
+  </section>
+
+  <!-- Latest posts -->
+  {
+    posts.length > 0 && (
+      <section class="section wrap">
+        <SectionHead stop="09" label="Blog" title="Latest writing." color="magenta" />
+        <ul class="posts">
+          {posts.map((post) => (
+            <li data-reveal>
+              <a href={`/blog/${post.id}/`}>
+                <time datetime={post.data.pubDate.toISOString()}>{fmt.format(post.data.pubDate)}</time>
+                <strong>{post.data.title}</strong>
+                <span class="muted">{post.data.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/blog/">All posts<span aria-hidden="true"> →</span></a>
+        </p>
+      </section>
+    )
+  }
+
+  <!-- Contact -->
+  <section id="contact" class="section wrap contact">
+    <div>
+      <SectionHead stop="10" label="Contact" title="Let's build something (or fix something)." color="yellow" />
+      <p class="lead" data-reveal>
+        I'm open to full-time roles in QA, transit data, technical solutions and customer success, and to freelance or
+        contract projects. Send me a note and I'll get back to you.
+      </p>
+      <ul class="socials" data-reveal>
+        <li><a href={SITE.links.linkedin}>LinkedIn<span aria-hidden="true"> ↗</span></a></li>
+        <li><a href={SITE.links.github}>GitHub<span aria-hidden="true"> ↗</span></a></li>
+        <li><a href={SITE.links.flickr}>Flickr<span aria-hidden="true"> ↗</span></a></li>
+      </ul>
+    </div>
+    <div data-reveal>
+      <ContactForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding-block: clamp(3rem, 8vw, 6.5rem) clamp(2rem, 5vw, 4rem);
+  }
+  .hello {
+    font-weight: 650;
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+    margin-bottom: 1.5rem;
+  }
+  .word {
+    background: linear-gradient(var(--c), var(--c)) no-repeat 0 94% / 100% 0.16em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: underline 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .word.c-teal {
+    animation-delay: 0.15s;
+  }
+  .word.c-blue {
+    animation-delay: 0.3s;
+  }
+  @keyframes underline {
+    from {
+      background-size: 0% 0.16em;
+    }
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .pulse {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--teal) 60%, transparent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 10px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .facts li {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    border-left: 6px solid var(--c);
+  }
+  .facts strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .facts span {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  /* Services */
+  .services-band {
+    background: var(--bg-raised);
+    border-block: 1px solid var(--line);
+  }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .services .card {
+    background: var(--bg);
+    box-shadow: none;
+  }
+  .bullet {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 5px solid var(--c);
+    margin-bottom: 1rem;
+  }
+  .services h3 {
+    font-size: 1.15rem;
+  }
+  .services p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+  .services-cta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    font-size: 1.15rem;
+  }
+
+  /* Projects */
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* Quotes */
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+  .quote {
+    margin: 0;
+    position: relative;
+    padding-top: 2.5rem;
+  }
+  .quote::before {
+    content: '“';
+    position: absolute;
+    top: -0.35em;
+    left: 1.2rem;
+    font-family: var(--font-display);
+    font-size: 5.5rem;
+    line-height: 1;
+    color: var(--c);
+  }
+  blockquote {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+  figcaption {
+    color: var(--ink-soft);
+  }
+  figcaption strong {
+    color: var(--ink);
+  }
+
+  /* Timeline */
+  .timeline {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 6px;
+    border-radius: 3px;
+    background: linear-gradient(var(--orange), var(--teal), var(--blue), var(--magenta));
+  }
+  .timeline li {
+    position: relative;
+    padding: 0 0 2.25rem 3.25rem;
+    max-width: 70ch;
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.15rem;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 5px solid var(--ink);
+  }
+  .timeline li:first-child::before {
+    border-color: var(--c);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 25%, transparent);
+  }
+  .dates {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.25rem;
+  }
+  .timeline h3 {
+    margin-bottom: 0.35rem;
+  }
+  .at {
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .timeline p:last-child {
+    margin: 0;
+  }
+
+  /* Skills + education */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+  }
+  .skills {
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .skills dt {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .skills dd {
+    margin: 0;
+  }
+  .edu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .edu li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0.75rem;
+  }
+  .year {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent-ink);
+  }
+
+  /* Community */
+  .community {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .community h3 {
+    margin-bottom: 0.2rem;
+  }
+  .org {
+    font-size: 0.95rem;
+  }
+  .community p:last-child {
+    margin: 0;
+  }
+  .honors {
+    margin-top: 1.5rem;
+  }
+
+  /* Posts */
+  .posts {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .posts a {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 0.25rem 1.5rem;
+    padding: 1.25rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background 0.15s ease, padding 0.15s ease;
+  }
+  .posts a:hover {
+    background: var(--bg-raised);
+    padding-left: 1rem;
+  }
+  .posts time {
+    grid-row: span 2;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .posts strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  /* Contact */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .socials {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .hero,
+    .about-grid,
+    .two-col,
+    .contact {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      max-width: 320px;
+    }
+  }
+  @media (max-width: 560px) {
+    .posts a {
+      grid-template-columns: 1fr;
+    }
+    .posts time {
+      grid-row: auto;
+    }
+  }
+</style>

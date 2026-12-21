@@ -1,0 +1,170 @@
+---
+const links = [
+  { href: '/#about', label: 'About' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/photos/', label: 'Photos' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Rodrigo Pedraza, home">
+      <span class="dot" aria-hidden="true"></span>
+      <span>rodrigo<span class="brand-soft">pedraza</span></span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map((l) => <li><a href={l.href} aria-current={Astro.url.pathname.startsWith(l.href) && l.href.length > 2 ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="actions">
+      <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+        <svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn-primary hire" href="/#contact">Hire me</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.theme');
+  const root = document.documentElement;
+  const sync = () => btn?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  sync();
+  btn?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#12141b' : '#fbf7f0');
+    sync();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 4.25rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .brand-soft {
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3.5px solid var(--orange);
+    background: var(--bg);
+    box-shadow: 0 0 0 0 var(--orange);
+    transition: box-shadow 0.25s ease;
+  }
+  .brand:hover .dot {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--orange) 25%, transparent);
+  }
+  nav {
+    margin-left: auto;
+  }
+  nav ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 0.95rem;
+  }
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  nav a:hover {
+    background: var(--bg-raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .theme {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .theme:hover {
+    transform: rotate(20deg);
+  }
+  .moon {
+    display: none;
+  }
+  :global([data-theme='dark']) .moon {
+    display: block;
+  }
+  :global([data-theme='dark']) .sun {
+    display: none;
+  }
+  .hire {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 760px) {
+    .bar {
+      flex-wrap: wrap;
+      height: auto;
+      padding-block: 0.7rem;
+      gap: 0.5rem 1rem;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+      margin-left: 0;
+      overflow-x: auto;
+    }
+    nav ul {
+      gap: 0;
+    }
+    .actions {
+      margin-left: auto;
+    }
+  }
+</style>

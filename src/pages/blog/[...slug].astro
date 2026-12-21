@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+
+<Base title={post.data.title} description={post.data.description} type="article" image={post.data.cover?.src}>
+  <article class="wrap section">
+    <a class="back" href="/blog/">← All posts</a>
+    <header>
+      <time datetime={post.data.pubDate.toISOString()}>{fmt.format(post.data.pubDate)}</time>
+      <h1>{post.data.title}</h1>
+      <p class="lead">{post.data.description}</p>
+    </header>
+    {post.data.cover && <Image class="cover" src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[800, 1200]} sizes="(max-width: 900px) 100vw, 900px" />}
+    <div class="prose">
+      <Content />
+    </div>
+    <footer class="end">
+      <p>Thanks for reading! Want to talk about this, or work together? <a href="/#contact">Get in touch</a>.</p>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-weight: 600;
+  }
+  header {
+    max-width: 68ch;
+    margin-bottom: 2rem;
+  }
+  time {
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    margin-top: 0.5rem;
+  }
+  .cover {
+    border-radius: var(--radius);
+    margin-bottom: 2.5rem;
+    max-width: 900px;
+  }
+  .end {
+    max-width: 68ch;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 4px solid var(--orange);
+  }
+</style>
