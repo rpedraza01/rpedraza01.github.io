@@ -9,6 +9,8 @@ export const SITE = {
     github: 'https://github.com/rpedraza01',
     linkedin: 'https://www.linkedin.com/in/rodrigopedraza/',
     flickr: 'https://www.flickr.com/photos/dads-old-leica/',
+    // Photography Instagram. Leave empty ('') to hide the link everywhere.
+    instagram: 'https://www.instagram.com/dads.old.leica/',
   },
   // Contact form: create a free access key at https://web3forms.com using
   // contact@rodrigopedraza.com, then paste it here. Messages go to that inbox.

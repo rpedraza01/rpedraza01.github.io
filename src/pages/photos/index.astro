@@ -19,7 +19,13 @@ const year = (d?: Date) => (d ? d.getFullYear() : '');
     <h1>Shot on film.</h1>
     <p class="lead">
       Framing and metering a shot is its own kind of problem solving. Here are some favorites. There are plenty more on{' '}
-      <a href={SITE.links.flickr}>Flickr</a>.
+      <a href={SITE.links.flickr}>Flickr</a>
+      {SITE.links.instagram && (
+        <>
+          {' '}and <a href={SITE.links.instagram}>Instagram</a>
+        </>
+      )}
+      .
     </p>
 
     {
