@@ -29,6 +29,7 @@ const ogImage = new URL(image, Astro.site);
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}'s blog`} href="/rss.xml" />
     <meta name="theme-color" content="#fbf7f0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />

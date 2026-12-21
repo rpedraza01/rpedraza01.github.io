@@ -1,0 +1,16 @@
+# Dependabot opens pull requests when the site's packages or GitHub Actions have updates.
+# Security fixes arrive as soon as they're published; routine updates come grouped, once a week.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-packages:
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

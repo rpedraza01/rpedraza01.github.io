@@ -2,7 +2,13 @@
 import { SITE } from '../site';
 ---
 
-<form class="form card" action="https://api.web3forms.com/submit" method="POST" data-form>
+<form
+  class="form card"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  data-form
+  data-captcha={SITE.hcaptcha ? '' : undefined}
+>
   <input type="hidden" name="access_key" value={SITE.web3formsKey} />
   <input type="hidden" name="subject" value="New message from rodrigopedraza.com" />
   <input type="hidden" name="from_name" value="rodrigopedraza.com" />
@@ -31,6 +37,15 @@ import { SITE } from '../site';
     <span>Message</span>
     <textarea name="message" rows="5" required></textarea>
   </label>
+  {
+    SITE.hcaptcha && (
+      <>
+        {/* Web3Forms' shared hCaptcha site key for free plans. */}
+        <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" />
+        <script is:inline src="https://js.hcaptcha.com/1/api.js" async defer />
+      </>
+    )
+  }
   <button class="btn btn-primary" type="submit">Send message <span aria-hidden="true">→</span></button>
   <p class="status" role="status" aria-live="polite"></p>
 </form>
@@ -41,6 +56,11 @@ import { SITE } from '../site';
     e.preventDefault();
     const status = form.querySelector<HTMLElement>('.status')!;
     const button = form.querySelector<HTMLButtonElement>('button')!;
+    const captcha = form.querySelector<HTMLTextAreaElement>('[name="h-captcha-response"]');
+    if (form.hasAttribute('data-captcha') && !captcha?.value) {
+      status.textContent = 'Please complete the “I am human” check above the button.';
+      return;
+    }
     button.disabled = true;
     status.textContent = 'Sending…';
     try {
@@ -56,6 +76,8 @@ import { SITE } from '../site';
     } catch {
       status.textContent = 'Something went wrong. Please try again, or reach me on LinkedIn.';
     } finally {
+      // A captcha pass works once, so clear it for the next message.
+      (window as { hcaptcha?: { reset: () => void } }).hcaptcha?.reset();
       button.disabled = false;
     }
   });
