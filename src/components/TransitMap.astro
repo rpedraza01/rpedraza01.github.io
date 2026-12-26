@@ -6,7 +6,8 @@ import { getCollection } from 'astro:content';
 import { experience, earlier } from '../data/resume';
 import { mapStops, type StopPosition } from '../data/transitMap';
 
-// Drawing: one path per line color, and the eight stop positions.
+// Drawing: one path per line color, and the stop positions.
+// Keep stops about 80 units apart so their touch targets (40 units around each) do not overlap.
 const paths: Record<string, string> = {
   orange: 'M30 90 H210 Q240 90 255 115 L330 245 Q345 270 375 270 H490',
   teal: 'M60 400 V300 Q60 270 90 270 H250 Q280 270 295 245 L360 130 Q375 105 405 105 H480',
@@ -18,13 +19,16 @@ const lineOrder = ['orange', 'teal', 'blue', 'magenta', 'yellow'];
 // What each line is called on the sign under the map (rider-friendly names, not the CSS color names).
 const lineNames: Record<string, string> = { orange: 'Orange', teal: 'Green', blue: 'Blue', magenta: 'Red', yellow: 'Yellow' };
 const positions: Record<StopPosition, { cx: number; cy: number; r: number; d: number }> = {
+  'orange-west': { cx: 68, cy: 90, r: 9, d: 0.85 },
   'orange-north': { cx: 255, cy: 115, r: 11, d: 0.9 },
   hub: { cx: 295, cy: 245, r: 14, d: 1 },
   'blue-north': { cx: 150, cy: 120, r: 9, d: 1.05 },
   'orange-east': { cx: 375, cy: 270, r: 9, d: 1.1 },
+  'magenta-west': { cx: 20, cy: 210, r: 9, d: 1.1 },
   'teal-west': { cx: 90, cy: 270, r: 9, d: 1.15 },
   'yellow-north': { cx: 420, cy: 105, r: 11, d: 1.2 },
   'blue-south': { cx: 325, cy: 330, r: 9, d: 1.25 },
+  'blue-end': { cx: 325, cy: 420, r: 9, d: 1.3 },
   'yellow-west': { cx: 190, cy: 295, r: 9, d: 1.3 },
 };
 
@@ -54,9 +58,9 @@ const stops = mapStops
       const p = projects.find((x) => x.id === s.project);
       if (!p) return null;
       const kicker = p.data.kind === 'personal' ? 'Personal project' : `Project · ${p.data.org ?? 'Work'}`;
-      return { ...pos, hub: s.at === 'hub', href: `/#project-${p.id}`, title: p.data.title, kicker };
+      return { ...pos, hub: s.at === 'hub', href: `/#project-${p.id}`, title: p.data.title, short: s.label ?? p.data.title, kicker };
     }
-    return { ...pos, hub: s.at === 'hub', href: s.href, title: s.label, kicker: s.at === 'hub' ? 'Transfer here' : 'Stop' };
+    return { ...pos, hub: s.at === 'hub', href: s.href, title: s.label, short: s.label, kicker: s.at === 'hub' ? 'Transfer here' : 'Stop' };
   })
   .filter((s) => !!s);
 
@@ -87,7 +91,7 @@ const intro = { kicker: 'Lines are jobs · stops are projects', title: 'Hover or
     <g class="stops">
       {
         stops.map((s) => (
-          <a href={s.href} class="stop" aria-label={s.title} data-kicker={s.kicker} data-title={s.title}>
+          <a href={s.href} class="stop" aria-label={s.title} data-kicker={s.kicker} data-title={s.short}>
             <circle class="hit" cx={s.cx} cy={s.cy} r="24" />
             <circle class="halo" cx={s.cx} cy={s.cy} r={s.r + 14} />
             <circle class={s.hub ? 'dot hub' : 'dot'} cx={s.cx} cy={s.cy} r={s.r} style={`--d: ${s.d}s`} />
