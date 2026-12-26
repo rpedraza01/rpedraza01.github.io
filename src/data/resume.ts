@@ -75,8 +75,9 @@ export const skills = [
   { group: 'Languages & frameworks', items: ['Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Node.js', 'React', 'Django', 'GraphQL', 'C'] },
   { group: 'Testing', items: ['Cypress', 'Selenium', 'Jest', 'End-to-end', 'Regression', 'Unit', 'Manual QA', 'Bug triage'] },
   { group: 'Data', items: ['GTFS', 'GTFS-Flex', 'PostgreSQL', 'MongoDB', 'SQL', 'QGIS', 'DBeaver', 'Swiftly'] },
-  { group: 'DevOps & tools', items: ['Docker', 'GitHub Actions', 'Ansible', 'Bash', 'Git', 'Linux', 'Zabbix'] },
-  { group: 'Working style', items: ['Agile / Scrum', 'Client demos', 'Training', 'Stakeholder consulting', 'Documentation'] },
+  { group: 'DevOps & tools', items: ['Docker', 'GitHub Actions', 'Ansible', 'Bash', 'Git', 'Linux', 'macOS', 'Windows', 'Zabbix', 'Claude Code'] },
+  { group: 'Project management, communication, and tools', items: ['Jira', 'Confluence', 'Zendesk', 'Google Suite', 'Microsoft Office', 'Slack', 'Zoom'] }
+  { group: 'Working style', items: ['Agile / Scrum', 'Client demos', 'Training', 'Stakeholder consulting', 'Documentation', 'Client discovery'] },
 ];
 
 export const education = [
@@ -85,6 +86,7 @@ export const education = [
   { name: 'PDX Code Guild', detail: 'Full Stack Python bootcamp', year: '2019' },
   { name: 'Portland State University', detail: 'B.A. Political Science', year: '2014' },
   { name: 'Harvard Summer Program', detail: 'American History and Government', year: '2013' },
+  { name: 'Portland Community College', detail: 'General Studies', year: '2009 - 2011' }
 ];
 
 export const community = [
