@@ -65,9 +65,60 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     </div>
   </section>
 
+  <!-- Services -->
+  <section class="section services-band">
+    <div class="wrap">
+      <SectionHead stop="01" label="Work with me" title="What I can help with." color="orange" />
+      <ul class="services">
+        {
+          services.map((s) => (
+            <li class={`card c-${s.color}`} data-reveal>
+              <span class="bullet" aria-hidden="true" />
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="services-cta" data-reveal>
+        <strong>Have a project in mind?</strong>
+        <a class="btn btn-primary" href="#contact">Let's talk</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section wrap">
+    <SectionHead stop="02" label="Skills" title="Toolbox." color="teal" />
+    <dl class="skills" data-reveal>
+      {
+        skills.map((g) => (
+          <div>
+            <dt>{g.group}</dt>
+            <dd>
+              <ul class="tags">
+                {g.items.map((s) => (
+                  <li class="tag">{s}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- Selected work -->
+  <section id="work" class="section wrap">
+    <SectionHead stop="03" label="Selected work" title="Things I've built and fixed." color="blue" />
+    <div class="projects">
+      {projects.map((p, i) => <ProjectCard project={p} color={colors[i % colors.length]} />)}
+    </div>
+  </section>
+
   <!-- About -->
   <section id="about" class="section wrap">
-    <SectionHead stop="01" label="About" title="From political science to public transit tech." color="orange" />
+    <SectionHead stop="04" label="About" title="From political science to public transit tech." color="magenta" />
     <div class="about-grid">
       <div class="prose" data-reveal>
         <p>
@@ -101,39 +152,9 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     </div>
   </section>
 
-  <!-- Services -->
-  <section class="section services-band">
-    <div class="wrap">
-      <SectionHead stop="02" label="Work with me" title="What I can help with." color="teal" />
-      <ul class="services">
-        {
-          services.map((s) => (
-            <li class={`card c-${s.color}`} data-reveal>
-              <span class="bullet" aria-hidden="true" />
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="services-cta" data-reveal>
-        <strong>Have a project in mind?</strong>
-        <a class="btn btn-primary" href="#contact">Let's talk</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Selected work -->
-  <section id="work" class="section wrap">
-    <SectionHead stop="03" label="Selected work" title="Things I've built and fixed." color="blue" />
-    <div class="projects">
-      {projects.map((p, i) => <ProjectCard project={p} color={colors[i % colors.length]} />)}
-    </div>
-  </section>
-
   <!-- Testimonials -->
   <section class="section wrap">
-    <SectionHead stop="04" label="Kind words" title="What people say." color="magenta" />
+    <SectionHead stop="05" label="Kind words" title="What people say." color="yellow" />
     <div class="quotes" role="group" aria-label="Recommendations" data-scroller>
       {
         testimonials.map((t, i) => (
@@ -160,7 +181,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
 
   <!-- Experience -->
   <section id="experience" class="section wrap">
-    <SectionHead stop="05" label="Experience" title="The route so far." color="yellow" />
+    <SectionHead stop="06" label="Experience" title="The route so far." color="orange" />
     <ol class="timeline">
       {
         experience.map((job) => (
@@ -184,44 +205,23 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     </p>
   </section>
 
-  <!-- Skills + education -->
-  <section class="section wrap two-col">
-    <div>
-      <SectionHead stop="06" label="Skills" title="Toolbox." color="orange" />
-      <dl class="skills" data-reveal>
-        {
-          skills.map((g) => (
-            <div>
-              <dt>{g.group}</dt>
-              <dd>
-                <ul class="tags">
-                  {g.items.map((s) => (
-                    <li class="tag">{s}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-    <div>
-      <SectionHead stop="07" label="Education" title="Learning." color="teal" />
-      <ul class="edu" data-reveal>
-        {
-          education.map((e) => (
-            <li>
-              <span class="year">{e.year}</span>
-              <span>
-                <strong>{e.name}</strong>
-                <br />
-                <span class="muted">{e.detail}</span>
-              </span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+  <!-- Education -->
+  <section class="section wrap">
+    <SectionHead stop="07" label="Education" title="Learning." color="teal" />
+    <ul class="edu" data-reveal>
+      {
+        education.map((e) => (
+          <li>
+            <span class="year">{e.year}</span>
+            <span>
+              <strong>{e.name}</strong>
+              <br />
+              <span class="muted">{e.detail}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <!-- Community -->
@@ -606,15 +606,11 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
   }
 
   /* Skills + education */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 3rem;
-  }
   .skills {
     margin: 0;
     display: grid;
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1.75rem 2.5rem;
   }
   .skills dt {
     font-weight: 700;
@@ -628,7 +624,8 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1.25rem 2.5rem;
   }
   .edu li {
     display: grid;
@@ -775,16 +772,12 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
       font-size: clamp(2.4rem, 5.2vw, 2.9rem);
     }
     .about-grid,
-    .two-col,
     .contact {
       grid-template-columns: minmax(0, 1fr);
       gap: 2rem;
     }
     .facts {
       grid-template-columns: repeat(3, 1fr);
-    }
-    .two-col {
-      gap: 4rem;
     }
   }
   /* Large phones and small tablets: one column */
@@ -800,10 +793,9 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
     .hello {
       margin-bottom: 0.5rem;
     }
+    /* The transit map is hidden on phones; everything it links to is on the page and in the menu */
     .hero-art {
-      width: 100%;
-      max-width: 30rem;
-      margin-inline: auto;
+      display: none;
     }
   }
   /* Phones */
@@ -890,9 +882,6 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', y
 
     .timeline li {
       padding: 0 0 1.75rem 2.75rem;
-    }
-    .two-col {
-      gap: 3.5rem;
     }
     .posts a {
       grid-template-columns: minmax(0, 1fr);
