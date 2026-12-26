@@ -76,8 +76,8 @@ export const skills = [
   { group: 'Testing', items: ['Cypress', 'Selenium', 'Jest', 'End-to-end', 'Regression', 'Unit', 'Manual QA', 'Bug triage'] },
   { group: 'Data', items: ['GTFS', 'GTFS-Flex', 'PostgreSQL', 'MongoDB', 'SQL', 'QGIS', 'DBeaver', 'Swiftly'] },
   { group: 'DevOps & tools', items: ['Docker', 'GitHub Actions', 'Ansible', 'Bash', 'Git', 'Linux', 'macOS', 'Windows', 'Zabbix', 'Claude Code'] },
-  { group: 'Project management, communication, and tools', items: ['Jira', 'Confluence', 'Zendesk', 'Google Suite', 'Microsoft Office', 'Slack', 'Zoom'] }
-  { group: 'Working style', items: ['Agile / Scrum', 'Client demos', 'Training', 'Stakeholder consulting', 'Documentation', 'Client discovery'] },
+  { group: 'Project management, communication, and tools', items: ['Jira', 'Confluence', 'Zendesk', 'Google Suite', 'Microsoft Office', 'Slack', 'Zoom'] },
+  { group: 'Working style', items: ['Agile / Scrum', 'Client demos', 'Training', 'Stakeholder consulting', 'Documentation', 'Client discovery'] }
 ];
 
 export const education = [
