@@ -6,5 +6,5 @@ summary: Researched and analyzed the topics concepts of good governance and resi
 highlight: Research and policy work that turned into real advocacy.
 tags: [Research, Public policy, Advocacy]
 liveUrl: https://pdxscholar.library.pdx.edu/anthos/vol6/iss1/3/
-order: 7
+order: 10
 ---
